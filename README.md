@@ -2,40 +2,32 @@
 
 # Arcana Table
 
-Arcana Table is a mobile-first digital tabletop for multiplayer **Magic: The Gathering**, designed with Commander games in mind.
+Arcana Table is an Android app for testing **Magic: The Gathering** decks, built with Commander in mind. Play against AI opponents offline, or with friends over Wi-Fi and online.
 
-Players can create or join a room, bring in a deck, and manage their game from a shared table on their phones.
+**[Get it on Google Play](https://play.google.com/store/apps/details?id=com.arcanatable)** · [Project page](https://aarmou.github.io/arcana_table/) · [Changelog](https://github.com/AARMOU/arcana-chimera/blob/main/CHANGELOG.md)
 
 ## What it does
 
-- Provides multiplayer rooms for local Wi-Fi or internet games.
-- Includes a lobby for joining players and getting the table ready.
-- Organizes each player's battlefield and game information in a touch-friendly view.
-- Provides controls for common game actions and turn flow.
+- Runs the rules and AI opponents with the open-source [Forge](https://github.com/Card-Forge/forge) engine.
+- Plays Commander, Standard, Pioneer, Modern, Legacy, Vintage, Pauper and Historic.
+- Seats up to four players: AI, friends on the same Wi-Fi, or friends in an online room.
+- Imports deck lists, and has a deck editor with legality checks and a Commander power level.
 
-Arcana Table is under active development. Rules automation and individual card interactions continue to evolve; use the table as a companion to your group’s normal rules checks.
-
-## Project site
-
-Visit the [Arcana Table project page](https://aarmou.github.io/arcana_table/).
+Arcana Table is in active beta. Some cards and prompts may not work as expected.
 
 ## Source code
 
-The Android app and internet room service source are in [android/](android/), with ongoing app integration developed and validated on dedicated branches. **Do not treat the `main` branch's historical Android snapshot as the current Build 138 release source.** The latest owner-directed release candidate integrates six feature PRs in an isolated CI runner; see [Build 138 production-package evidence](https://github.com/AARMOU/arcana_table/actions/runs/40512660878) and [PR #309](https://github.com/AARMOU/arcana_table/pull/309).
+The current app is built from **[AARMOU/arcana-chimera](https://github.com/AARMOU/arcana-chimera)**, which combines this project's interface with Forge under GPL-3.0. The source for each build is on its [releases page](https://github.com/AARMOU/arcana-chimera/releases); the latest is [Build 165](https://github.com/AARMOU/arcana-chimera/releases/tag/chimera-0.35.0-chimera-165).
 
-**Build 138 as of October 27, 2026:** The `com.arcanatable` Google Play release AAB (versionCode 138) passed compilation and validation and was signed using the existing Play upload key. Google Play Console acceptance and rollout are **not verified**. The unsigned CI artifact is not a signed installable release, and the signed bundle is not available from the public repository.
-
-Features in the candidate include offline Argentum-powered games with AI, categorized Commander premades, enabled import/editor tools, 20 interactive tutorial chapters with practice, and an early Wi-Fi/internet multiplayer preview with a four-seat lobby, room chat and private hands. These features still need physical-device acceptance. Standalone developer test-scenario boards are **debug-only**, not included in the Play release.
-
-Open the android folder in Android Studio to build the app. See [android/README.md](android/README.md) for features, requirements, and build notes. The internet room service is in [android/cloud-room/](android/cloud-room/).
+This repository holds the interface that app is based on and the project site. The [android/](android/) folder on `main` is an older snapshot, not the current release. See [android/README.md](android/README.md) for its build notes.
 
 ## Project page and Pages deployment
 
-- [index.html](index.html) — responsive project site with Build 138 features, milestones since Build 121, testing limits, and screenshots clearly labeled as earlier captures.
-- [closed-testing.html](closed-testing.html) — invitation-request information aligned to the Build 138 candidate.
-- [.github/workflows/pages.yml](.github/workflows/pages.yml) — publishes the landing page, closed-testing information, privacy policy, static assets, and control dashboard when approved site changes land on `main`.
+- [index.html](index.html): the project page.
+- [closed-testing.html](closed-testing.html): the old invitation page, which now points to Google Play.
+- [.github/workflows/pages.yml](.github/workflows/pages.yml): publishes the site and control dashboard when changes land on `main`.
 
-Site changes are staged in a separate PR before merging to `main`; the Pages workflow does not deploy a development branch automatically. The Android source is not included in the published Pages artifact.
+Site changes go through a pull request, which runs [tools/verify_site.test.cjs](tools/verify_site.test.cjs).
 
 ## Disclaimer
 
