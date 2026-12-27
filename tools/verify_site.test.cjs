@@ -8,31 +8,28 @@ const root = path.resolve(__dirname, '..');
 const landing = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const closed = fs.readFileSync(path.join(root, 'closed-testing.html'), 'utf8');
 
-test('Beta 0.35.0 copy states the actual Play testing status', () => {
-  assert.match(landing, /Beta 0\.35\.0-beta1 · Google Play testing/);
-  assert.match(landing, /Uploaded to Google Play for testers\. Not a public release\./);
-  assert.match(landing, /It is not a public release, and joining the closed test requires an invitation/);
-  assert.doesNotMatch(landing, /Build 1\d\d/);
-  assert.doesNotMatch(landing, /debug APK/i);
+const PLAY = 'https://play.google.com/store/apps/details?id=com.arcanatable';
+test('Both pages send visitors to Google Play, with no leftover invitation copy', () => {
+  for (const page of [landing, closed]) {
+    assert.ok(page.includes(`href="${PLAY}"`));
+    assert.doesNotMatch(page, /not a public release|Request a(?: test)? invitation|0\.35\.0-beta1|debug APK/i);
+  }
 });
-test('Current feature copy lists what the beta supports and that it is a beta', () => {
+test('Current feature copy lists what the app supports and that it is a beta', () => {
   for (const phrase of [
-    'four players', 'Offline AI', 'official Commander precons',
-    'local Wi-Fi', 'Online rooms', 'Import a deck list',
-    'Forge is licensed under GPL-3.0',
-    'https://github.com/AARMOU/arcana-chimera/releases/tag/chimera-0.35.0-beta1',
+    'four players', 'Offline AI', 'local Wi-Fi', 'Online rooms', 'Import a deck list', 'Pauper', 'Forge is licensed under GPL-3.0',
   ]) assert.ok(landing.includes(phrase), 'Missing current feature/status: ' + phrase);
   assert.match(landing, /It is a beta, so some cards and prompts may not work as expected/);
 });
-test('Test invitation never promises admission or a public listing', () => {
-  assert.match(landing, /Requesting one does not guarantee admission/);
-  assert.match(landing, /Signing up does not guarantee admission/);
-  assert.match(landing, /The beta is not publicly listed/);
+test('The build shown and the published source are the same build', () => {
+  const build = landing.match(/Latest build: (\d+)/)[1];
+  assert.ok(landing.includes(`<h2>Build ${build}</h2>`));
+  assert.ok(landing.includes(`https://github.com/AARMOU/arcana-chimera/releases/tag/chimera-0.35.0-chimera-${build}"`));
 });
 test('Historical marketing screenshots are explicitly identified as earlier captures', () => {
   assert.match(landing, /Genuine app captures · Earlier builds/);
-  assert.match(landing, /These screenshots show earlier Android builds and do not match the Beta 0\.35\.0 interface exactly/);
-  assert.match(landing, /These genuine app captures are from earlier builds and do not match the Beta 0\.35\.0 interface exactly/);
+  assert.match(landing, /These screenshots show earlier Android builds and do not match the current interface exactly/);
+  assert.match(landing, /These genuine app captures are from earlier builds and do not match the current interface exactly/);
 });
 test('All same-page anchor links point to unique IDs', () => {
   const ids = [...landing.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]);
@@ -50,10 +47,4 @@ test('Referenced local links and assets exist in the site source tree', () => {
       assert.ok(fs.existsSync(path.join(root, relative)), pageName + ' points to missing ' + url);
     }
   }
-});
-test('Closed testing keeps the existing external waitlist form and invitation caveat', () => {
-  assert.match(closed, /1FAIpQLScdE0eya-TsaCtqfxZQi_QhWWn095wr1r4lRX49i-KEoDTA3A/);
-  assert.match(closed, /does not guarantee an invitation/);
-  assert.match(closed, /uploaded to Google Play for testers and is not a public release/);
-  assert.match(closed, /href="\.\/#current-build"/);
 });
